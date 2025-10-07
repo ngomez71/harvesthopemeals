@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Food Bank Recipes</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f8ff; color: #333; margin: 0; padding: 0; }
+        header { background-color: #2E8B57; color: white; padding: 20px; text-align: center; }
+        nav { display: flex; justify-content: center; background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav a { margin: 0 15px; text-decoration: none; color: #2E8B57; font-weight: bold; padding: 15px 0; }
+        nav a:hover { color: #FF6347; }
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+        h2 { color: #2E8B57; }
+        .food-items, .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card { background-color: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .card:hover { transform: scale(1.02); }
+        .recipe-steps { display: none; margin-top: 10px; }
+        button { background-color: #FF6347; border: none; color: white; padding: 10px 15px; cursor: pointer; border-radius: 5px; margin-top: 10px; }
+        button:hover { background-color: #e5533c; }
+        .hidden { display: none !important; }
+        .meal-selection { text-align: center; margin-bottom: 20px; }
+        .meal-selection button { margin: 5px; }
+        footer { text-align: center; margin: 30px 0; font-size: 0.9em; }
+        .myplate { display: block; margin: 20px auto; max-width: 400px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Healthy Food Bank Recipes</h1>
+    <p>Helping you make the most of your food items with tasty, healthy meals!</p>
+</header>
+
+<nav>
+    <a href="#food-items">Food Items</a>
+    <a href="#recipes">Recipes</a>
+</nav>
+
+<div class="container">
+
+    <section id="food-items">
+        <h2>Food Items of the Day</h2>
+        <div class="food-items">
+            <div class="card"><h3>1 Gallon Water</h3></div>
+            <div class="card"><h3>Assorted Drinks</h3></div>
+            <div class="card"><h3>3 Clusters of Bananas</h3></div>
+            <div class="card"><h3>2 Bags of Frozen Fruits</h3></div>
+            <div class="card"><h3>Chicken</h3></div>
+            <div class="card"><h3>Fish</h3></div>
+            <div class="card"><h3>Potatoes</h3></div>
+            <div class="card"><h3>Romaine Lettuce</h3></div>
+            <div class="card"><h3>Premade Salads</h3></div>
+            <div class="card"><h3>Onions</h3></div>
+            <div class="card"><h3>Bag of Milk/Yogurt</h3></div>
+            <div class="card"><h3>Assorted Produce</h3></div>
+            <div class="card"><h3>Bread</h3></div>
+            <div class="card"><h3>Rice</h3></div>
+            <div class="card"><h3>Cupcakes</h3></div>
+        </div>
+        <img src="https://www.choosemyplate.gov/sites/default/files/2020-08/MyPlate/illustration/myplate_illustration.png" alt="MyPlate Diagram" class="myplate">
+    </section>
+
+    <section id="recipes">
+        <h2>Recipes</h2>
+        <div class="meal-selection">
+            <p>Select the type of meal you want to see:</p>
+            <button onclick="showRecipes('healthy')">Healthy & Balanced</button>
+            <button onclick="showRecipes('quick')">Quick & Easy</button>
+            <button onclick="showRecipes('weightloss')">Weight Loss</button>
+        </div>
+
+        <div class="recipes">
+            <div class="card recipe healthy hidden">
+                <h4>Grilled Chicken with Rice and Vegetables</h4>
+                <button onclick="toggleSteps(this)">Show Recipe</button>
+                <div class="recipe-steps">
+                    <p><strong>Ingredients:</strong> Chicken, rice, assorted produce (carrots, onions, spinach), olive oil, garlic.</p>
+                    <p><strong>Steps:</strong> Grill chicken, cook rice, sauté vegetables with olive oil and garlic. Serve together.</p>
+                </div>
+            </div>
+
+            <div class="card recipe healthy hidden">
+                <h4>Fish and Potato Bake</h4>
+                <button onclick="toggleSteps(this)">Show Recipe</button>
+                <div class="recipe-steps">
+                    <p><strong>Ingredients:</strong> Fish, potatoes, onions, assorted produce, olive oil, herbs.</p>
+                    <p><strong>Steps:</strong> Layer sliced potatoes, onions, and fish in a baking dish, drizzle with olive oil and herbs. Bake until cooked.</p>
+                </div>
+            </div>
+
+            <div class="card recipe quick hidden">
+                <h4>Fruit Yogurt Parfait</h4>
+                <button onclick="toggleSteps(this)">Show Recipe</button>
+                <div class="recipe-steps">
+                    <p><strong>Ingredients:</strong> Frozen fruits, milk yogurt, honey, granola (optional).</p>
+                    <p><strong>Steps:</strong> Layer yogurt and thawed frozen fruits in a cup, drizzle with honey, sprinkle granola if desired.</p>
+                </div>
+            </div>
+
+            <div class="card recipe quick hidden">
+                <h4>Banana Smoothie</h4>
+                <button onclick="toggleSteps(this)">Show Recipe</button>
+                <div class="recipe-steps">
+                    <p><strong>Ingredients:</strong> Bananas, milk yogurt, ice, assorted drinks (optional).</p>
+                    <p><strong>Steps:</strong> Blend all ingredients until smooth.</p>
+                </div>
+            </div>
+
+            <div class="card recipe weightloss hidden">
+                <h4>Grilled Fish Salad</h4>
+                <button onclick="toggleSteps(this)">Show Recipe</button>
+                <div class="recipe-steps">
+                    <p><strong>Ingredients:</strong> Grilled fish, romaine lettuce, assorted produce, light vinaigrette.</p>
+                    <p><strong>Steps:</strong> Grill fish, combine with lettuce and veggies, drizzle vinaigrette.</p>
+                </div>
+            </div>
+
+            <div class="card recipe weightloss hidden">
+                <h4>Veggie Stir-Fry</h4>
+                <button onclick="toggleSteps(this)">Show Recipe</button>
+                <div class="recipe-steps">
+                    <p><strong>Ingredients:</strong> Assorted produce, onions, rice, olive oil, soy sauce.</p>
+                    <p><strong>Steps:</strong> Sauté vegetables and onions, add rice, season with soy sauce.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>Created for the Greenville Community Food Bank Project &copy; 2025</p>
+</footer>
+
+<script>
+    function toggleSteps(button) {
+        const steps = button.nextElementSibling;
+        if (steps.style.display === "block") {
+            steps.style.display = "none";
+            button.textContent = "Show Recipe";
+        } else {
+            steps.style.display = "block";
+            button.textContent = "Hide Recipe";
+        }
+    }
+
+    function showRecipes(category) {
+        const recipes = document.querySelectorAll('.recipe');
+        recipes.forEach(recipe => {
+            if (recipe.classList.contains(category)) {
+                recipe.classList.remove('hidden');
+            } else {
+                recipe.classList.add('hidden');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
